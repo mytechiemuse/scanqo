@@ -652,19 +652,24 @@ function lbSetScale(s){
 render();
 </script>
 <style>
-#pwaBar{position:fixed;left:10px;right:10px;bottom:10px;z-index:9998;background:#10131a;color:#fff;border:1px solid #cfa14f;border-radius:14px;padding:10px 12px;display:none;align-items:center;gap:10px;box-shadow:0 8px 30px rgba(0,0,0,.45);font-family:system-ui,sans-serif}
+#pwaBar{position:fixed;left:10px;right:10px;bottom:10px;z-index:9998;background:#10131a;color:#fff;border:1px solid #ffb703;border-radius:14px;padding:10px 12px;display:none;align-items:center;gap:10px;box-shadow:0 8px 30px rgba(0,0,0,.45);font-family:system-ui,sans-serif}
 #pwaBar .t{flex:1;font-size:14px;line-height:1.35}
 #pwaBar button.go{background:linear-gradient(180deg,#f7e7bb,#cfa14f);color:#171106;border:0;border-radius:10px;padding:9px 14px;font-weight:700;cursor:pointer}
 #pwaBar button.x{background:none;border:0;color:#bbb;font-size:18px;cursor:pointer}
-#pwaPill{position:fixed;right:12px;bottom:12px;z-index:9997;background:#10131a;color:#f7e7bb;border:1px solid #cfa14f;border-radius:999px;padding:9px 14px;font-size:13.5px;font-weight:700;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.4);font-family:system-ui,sans-serif}
+#pwaPill{position:fixed;right:12px;bottom:12px;z-index:9997;background:#10131a;color:#f7e7bb;border:1px solid #ffb703;border-radius:999px;padding:7px 16px 7px 8px;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.4);font-family:system-ui,sans-serif}
+#pwaPill .pdisc{display:inline-block;width:34px;height:34px;border-radius:50%;border:2px solid #ffb703;vertical-align:middle;text-align:center}
+#pwaPill .pdisc svg{display:block;margin:6px auto 0}
+#pwaPill .plabel{vertical-align:middle;margin-left:9px;font-weight:800}
+#pwaBar .bdisc{flex:none;width:38px;height:38px;border-radius:50%;border:2px solid #ffb703;text-align:center}
+#pwaBar .bdisc svg{display:block;margin:8px auto 0}
 #pwaHelp{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center}
 #pwaHelp .card{background:#14161c;color:#f2f2f2;width:100%;max-width:480px;border-radius:18px 18px 0 0;padding:20px 18px 26px;font-family:system-ui,sans-serif}
 #pwaHelp h3{margin:0 0 8px;color:#f7e7bb;font-size:17px}
 #pwaHelp p{font-size:14.5px;line-height:1.55;color:#ddd}
 #pwaHelp .cl{margin-top:14px;width:100%;background:linear-gradient(180deg,#f7e7bb,#cfa14f);color:#171106;border:0;border-radius:10px;padding:11px;font-weight:700;cursor:pointer}
 </style>
-<div id="pwaBar"><div class="t">📲 Get the <b>Scanqo</b> app — Completely Free, no Play Store needed</div><button class="go" id="pwaGo">Install</button><button class="x" id="pwaX" aria-label="Close">✕</button></div>
-<button id="pwaPill">📲 Get the app</button>
+<div id="pwaBar"><span class="bdisc"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5" fill="none" stroke="#ffb703" stroke-width="1.8"/><line x1="10.5" y1="18.6" x2="13.5" y2="18.6" stroke="#ffb703" stroke-width="1.8" stroke-linecap="round"/></svg></span><div class="t">📲 Get the <b>Scanqo</b> app — Completely Free, no Play Store needed</div><button class="go" id="pwaGo">Install</button><button class="x" id="pwaX" aria-label="Close">✕</button></div>
+<button id="pwaPill"><span class="pdisc"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5" fill="none" stroke="#ffb703" stroke-width="1.8"/><line x1="10.5" y1="18.6" x2="13.5" y2="18.6" stroke="#ffb703" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="plabel">Get the Scanqo App</span></button>
 <div id="pwaHelp"><div class="card"><h3>Get the Scanqo app — Completely Free</h3><p id="pwaHelpTxt"></p><button class="cl" id="pwaHelpClose">Close</button></div></div>
 <script>
 (function(){var KEY='scanqo-install-dismissed',dp=null,bar=document.getElementById('pwaBar'),pill=document.getElementById('pwaPill'),help=document.getElementById('pwaHelp'),txt=document.getElementById('pwaHelpTxt');
