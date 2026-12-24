@@ -48,6 +48,10 @@
   .catbar { background:var(--teal-dark); }
   .catbar-inner { max-width:1180px; margin:0 auto; padding:6px 8px; display:flex; gap:6px; overflow-x:auto; white-space:nowrap; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
   .catbar-inner::-webkit-scrollbar{ display:none; }
+  .catwrap { position:relative; max-width:1180px; margin:0 auto; }
+  .sarrow { position:absolute; top:50%; transform:translateY(-50%); width:32px; height:32px; border-radius:50%; border:0; background:rgba(255,255,255,.96); color:var(--teal-dark); font-size:18px; font-weight:800; line-height:1; display:none; align-items:center; justify-content:center; cursor:pointer; z-index:6; padding:0; box-shadow:0 2px 8px rgba(0,0,0,.3); }
+  .sarrow.show { display:flex; }
+  .sarrow.l { left:4px; } .sarrow.r { right:4px; }
   .catbar-inner button { background:transparent; border:0; color:#d9efe9; font-size:14px; font-weight:600; padding:10px 14px; border-radius:20px; min-height:44px; }
   .catbar-inner button.on { background:#fff; color:var(--teal-dark); }
 
@@ -198,12 +202,16 @@
     <button class="wishbtn" id="wishBtn" onclick="toggleWishView()" aria-label="View wish list">♥ Wish List <span class="n" id="wishCount">0</span></button>
   </div>
   <nav class="catbar">
+    <div class="catwrap">
     <div class="catbar-inner" id="catbar">
       <button data-cat="all" class="on" onclick="setCat('all')">All Products</button>
       <button data-cat="perfumes" onclick="setCat('perfumes')">Perfumes</button>
       <button data-cat="phones" onclick="setCat('phones')">Phones</button>
       <button data-cat="shoes" onclick="setCat('shoes')">Shoes</button>
       <button data-cat="watches" onclick="setCat('watches')">Watches</button>
+    </div>
+    <button class="sarrow l" id="catL" type="button" aria-label="Scroll categories left">&#8249;</button>
+    <button class="sarrow r" id="catR" type="button" aria-label="Scroll categories right">&#8250;</button>
     </div>
   </nav>
 </header>
@@ -677,5 +685,9 @@ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=
 window.addEventListener('appinstalled',function(){bar.style.display='none';pill.style.display='none'});
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}
 })();
-</script></body>
+</script>
+<script>
+(function(){function wire(row,l,r){if(!row||!l||!r)return;function u(){var m=row.scrollWidth-row.clientWidth-2;l.classList.toggle('show',row.scrollLeft>2);r.classList.toggle('show',row.scrollLeft<m);}row.addEventListener('scroll',u,{passive:true});window.addEventListener('resize',u);l.addEventListener('click',function(){row.scrollBy({left:-row.clientWidth*0.7,behavior:'smooth'});});r.addEventListener('click',function(){row.scrollBy({left:row.clientWidth*0.7,behavior:'smooth'});});u();setTimeout(u,400);}wire(document.getElementById('catbar'),document.getElementById('catL'),document.getElementById('catR'));})();
+</script>
+</body>
 </html>
