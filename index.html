@@ -59,7 +59,7 @@ Full audit: ~/workspace/your_files/scanqo-shoe-audit-2026-12-29.md
   .catbar-inner { flex:1; min-width:0; padding:6px; display:flex; gap:6px; overflow-x:auto; white-space:nowrap; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
   .catbar-inner::-webkit-scrollbar{ display:none; }
   .catwrap { display:flex; align-items:center; max-width:1180px; margin:0 auto; }
-  .sarrow { width:40px; height:40px; border:0; background:transparent; color:var(--amber); font-size:28px; font-weight:800; line-height:1; display:none; align-items:center; justify-content:center; cursor:pointer; z-index:6; padding:0; }
+  .sarrow { width:44px; height:44px; border:0; background:transparent; color:var(--amber); font-size:28px; font-weight:800; line-height:1; display:none; align-items:center; justify-content:center; cursor:pointer; z-index:6; padding:0; }
   .sarrow.show { display:flex; }
   .catslot { flex:none; width:48px; display:flex; align-items:center; justify-content:center; }
   .catbar-inner button { background:transparent; border:0; color:#d9efe9; font-size:14px; font-weight:600; padding:10px 14px; border-radius:20px; min-height:44px; }
@@ -205,6 +205,31 @@ Full audit: ~/workspace/your_files/scanqo-shoe-audit-2026-12-29.md
 <body>
 
 <header class="topbar">
+<style>.sq-kit{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:1180px;margin:0 auto;padding:6px 12px 0;font-size:13px;color:#d9efe9}
+.sq-kit-btn{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:10px;font-size:17px;line-height:1;cursor:pointer;padding:0 10px}
+.sq-menu-wrap{position:relative}
+.sq-menu{position:absolute;right:0;top:calc(100% + 8px);min-width:200px;background:#fff;border-radius:12px;padding:6px;z-index:999;box-shadow:0 14px 34px rgba(0,0,0,.28);text-align:left}
+.sq-menu[hidden]{display:none!important}
+.sq-menu button{display:flex;align-items:center;width:100%;min-height:44px;padding:0 12px;background:none;border:0;color:#1c1c1c;font-size:14.5px;font-weight:600;border-radius:8px;cursor:pointer;font-family:inherit}
+.sq-menu button:hover,.sq-menu button:focus{background:#e6f4f0}
+.sq-kit-actions{display:flex;align-items:center;gap:8px}</style>
+<div class="sq-kit">
+  <span id="sq-datetime">—</span>
+  <span class="sq-kit-actions">
+    <button class="sq-kit-btn" type="button" onclick="location.reload()" aria-label="Refresh page" title="Refresh">&#8635;</button>
+    <span class="sq-menu-wrap">
+      <button class="sq-kit-btn" type="button" id="sq-menu-btn" aria-label="Open menu" aria-haspopup="true" aria-expanded="false" title="Menu">&#9776;</button>
+      <nav class="sq-menu" id="sq-menu" hidden aria-label="Site menu">
+        <button type="button" data-sqcat="all">All Products</button>
+        <button type="button" data-sqcat="perfumes">Perfumes</button>
+        <button type="button" data-sqcat="phones">Phones</button>
+        <button type="button" data-sqcat="shoes">Shoes</button>
+        <button type="button" data-sqcat="watches">Watches</button>
+      </nav>
+    </span>
+  </span>
+</div>
+<script>(function(){var el=document.getElementById('sq-datetime');function tick(){if(!el)return;var n=new Date();try{el.textContent=n.toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short',year:'numeric'})+' \u00B7 '+n.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});}catch(e){el.textContent=n.toDateString();}}tick();setInterval(tick,15000);var b=document.getElementById('sq-menu-btn'),m=document.getElementById('sq-menu');if(b&&m){function close(){m.hidden=true;b.setAttribute('aria-expanded','false');}b.addEventListener('click',function(e){e.stopPropagation();var open=m.hidden;m.hidden=!open;b.setAttribute('aria-expanded',String(open));});document.addEventListener('click',function(e){if(!m.hidden&&!m.contains(e.target))close();});document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});m.addEventListener('click',function(e){var btn=e.target.closest('[data-sqcat]');close();if(btn&&typeof setCat==='function'){setCat(btn.getAttribute('data-sqcat'));var g=document.getElementById('grid');if(g)g.scrollIntoView({behavior:'smooth'});}});}})();</script>
   <div class="topbar-inner">
     <a class="brand" href="#" onclick="return goHome()">Scan<span>qo</span><small>COMPARE BEFORE YOU BUY</small></a>
     <form class="search" onsubmit="return doSearch()">
@@ -485,7 +510,7 @@ function cardHtml(p, i){
   var best = bestPrice(p), sav = saving(p);
   var h = '<article class="pcard" id="p-' + p.id + '" style="animation-delay:' + Math.min(i*40,320) + 'ms">';
   h += '<div class="pimg">';
-  if (p.img) h += '<img src="' + p.img + '" alt="' + esc(p.brand + " " + p.name) + '" loading="lazy" onclick="openViewer(\'' + p.id + '\')" role="button" aria-label="View larger photo of ' + esc(p.brand + " " + p.name) + '">'
+  if (p.img) h += '<img src="' + p.img + '" alt="' + esc(p.brand + " " + p.name) + '" loading="lazy" decoding="async" onclick="openViewer(\'' + p.id + '\')" role="button" aria-label="View larger photo of ' + esc(p.brand + " " + p.name) + '">'
     + '<button class="viewchip" onclick="openViewer(\'' + p.id + '\')" aria-label="View larger photo">🔍 View</button>';
   else h += '<div class="tile">' + esc(p.brand) + '</div>';
   if (sav > 0) h += '<span class="savebadge">SAVE ' + fmt(sav) + '</span>';
@@ -582,7 +607,7 @@ function lbShow(i){
   var th = document.getElementById("lbThumbs");
   th.classList.toggle("show", multi);
   th.innerHTML = lbState.photos.map(function(src, j){
-    return '<button onclick="lbShow(' + j + ')" class="' + (j === lbState.idx ? 'on' : '') + '" aria-label="Photo ' + (j + 1) + '"><img src="' + src + '" alt=""></button>';
+    return '<button onclick="lbShow(' + j + ')" class="' + (j === lbState.idx ? 'on' : '') + '" aria-label="Photo ' + (j + 1) + '"><img src="' + src + '" alt="" loading="lazy" decoding="async"></button>';
   }).join("");
   var dt = document.getElementById("lbDots");
   dt.classList.toggle("show", multi);
